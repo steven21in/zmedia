@@ -3,7 +3,9 @@
 
 use crate::canvas::Rect;
 use crate::film::{About, Codec, Coded, DAMAGED};
+#[cfg(feature = "licensed")]
 use rusty_h264_common::YuvFrame;
+#[cfg(feature = "licensed")]
 use rusty_h264_decoder::{DecodeError, Decoder};
 use zune_jpeg::JpegDecoder;
 use zune_jpeg::zune_core::colorspace::ColorSpace;
@@ -25,6 +27,7 @@ pub struct Planes {
 }
 
 pub enum Eye {
+    #[cfg(feature = "licensed")]
     H264(Box<Decoder>),
     Jpeg,
 }
@@ -33,6 +36,10 @@ impl Eye {
     pub fn new(a: &About) -> Eye {
         match a.codec {
             Codec::Jpeg => Eye::Jpeg,
+            // (film.rs doesn't let one come here.)
+            #[cfg(not(feature = "licensed"))]
+            Codec::H264 => Eye::Jpeg,
+            #[cfg(feature = "licensed")]
             Codec::H264 => {
                 let mut d = Box::new(Decoder::new());
                 let _ = d.decode(&a.head);
@@ -45,6 +52,7 @@ impl Eye {
     pub fn see(&mut self, c: &Coded) -> Result<Option<Planes>, String> {
         match self {
             Eye::Jpeg => jpeg(&c.data).map(Some),
+            #[cfg(feature = "licensed")]
             Eye::H264(d) => match d.decode(&c.data) {
                 Ok(f) => Ok(f.map(|f| Planes { w: f.width, h: f.height, cw: f.width.div_ceil(2), ch: f.height.div_ceil(2), y: f.y, u: f.u, v: f.v, full: false })),
                 Err(DecodeError::Unsupported(what)) => Err(format!("This video can't be played yet ({what}).")),
@@ -54,7 +62,9 @@ impl Eye {
     }
 
     /// A picture that isn't needed any more: its memory is used for the next one.
+    #[cfg_attr(not(feature = "licensed"), allow(unused_variables))]
     pub fn back(&mut self, p: Planes) {
+        #[cfg(feature = "licensed")]
         if let Eye::H264(d) = self {
             d.recycle_frame(YuvFrame { width: p.w, height: p.h, y: p.y, u: p.u, v: p.v });
         }

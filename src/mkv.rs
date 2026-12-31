@@ -1,7 +1,7 @@
 //! Matroska files (MKV): their pictures, one after the other, and where to start for a
 //! jump. (Symphonia reads their sound; its jumps don't stop at a picture that needs no other.)
 
-use crate::film::{About, Codec, DAMAGED, cannot, read_at};
+use crate::film::{H264, LICENSED, About, Codec, DAMAGED, cannot, read_at};
 use crate::mp4::settings;
 use symphonia::core::io::MediaSource;
 
@@ -170,7 +170,7 @@ impl Mkv {
         self.track = find(t, 0xD7).map(uint).ok_or(DAMAGED)?;
         let codec = find(t, 0x86).unwrap_or(&[]);
         let what = match codec {
-            b"V_MPEG4/ISO/AVC" => None,
+            b"V_MPEG4/ISO/AVC" => (!LICENSED).then_some(H264),
             b"V_MPEGH/ISO/HEVC" => Some("H.265 (HEVC)"),
             b"V_AV1" => Some("AV1"),
             b"V_VP9" => Some("VP9"),

@@ -8,7 +8,7 @@ They contain cut-down copies of these typefaces, all under the SIL Open Font
 License 1.1:
 
   Inter           Copyright (C) The Inter Project Authors (https://github.com/rsms/inter),
-                  licence in shared/apps/browser/fonts/LICENSE.txt
+                  licence in shared/apps/common/fonts/LICENSE.txt
   Figtree, Space Grotesk, Nunito, "Serif" (made from Source Serif 4) and "Soft" (made
   from Quicksand)  used by the tests only; copyright lines and licences beside
                   them in shared/fonts

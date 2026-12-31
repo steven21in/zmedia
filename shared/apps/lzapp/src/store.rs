@@ -24,3 +24,5 @@ pub const COPY: u32 = 21;
 pub const PASTE: u32 = 22;
 pub const REPORT: u32 = 23;
 pub const STOPPED: u32 = 24;
+pub const REMOVE: u32 = 25;
+pub const PAGE: u32 = 26;

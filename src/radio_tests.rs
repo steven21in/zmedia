@@ -45,7 +45,7 @@ fn hertz(v: &[i16], rate: u32) -> usize {
 
 #[test]
 fn a_station_plays() {
-    for (kind, d) in [("audio/mpeg", mp3()), ("audio/aac", sample("tone.aac"))] {
+    for (kind, d) in [("audio/mpeg", mp3()), ("audio/aac", sample("tone.aac"))].into_iter().take(1 + LICENSED as usize) {
         let mut f = Fake::new(1, 1);
         on_air(&mut f, kind, d);
         let mut r = Radio::default();
@@ -115,8 +115,10 @@ fn what_the_directory_says() {
         {"name":"later","url":"http://y.z/4","codec":"MP3","hls":0}] "#;
     let v = stations(t).unwrap();
     assert_eq!(v.len(), 2);
+    let aac = v.iter().any(|s| s.codec != "MP3");
+    assert_eq!(aac, LICENSED);
     assert_eq!((v[0].name.as_str(), v[0].url.as_str(), v[0].about().as_str()), ("Tide \"FM\" ä😀", "http://live.test/", "Netherlands · MP3 128 kbps · jazz"));
-    assert_eq!(v[1].url, "http://y.z/");
+    assert_eq!(v[1].url, if LICENSED { "http://y.z/" } else { "http://y.z/4" });
     assert_eq!(from_text(&to_text(&v)), v);
     assert_eq!(stations("[]").unwrap(), []);
     // Cut short, or something else.

@@ -1,6 +1,6 @@
 [package]
 name = "player"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 description = "Music and Video: Zarus OS's players for sound and video files, a program of its own"
 
@@ -14,15 +14,21 @@ path = "src/main.rs"
 test = false
 bench = false
 
+[features]
+default = ["licensed"]
+# AAC sound and H.264 video. Whoever gives out a program that decodes them needs licences for
+# their patents, so the copy in zStore is built without (tools/zstore.py says how).
+licensed = ["symphonia/aac", "dep:rusty_h264-decoder", "dep:rusty_h264-common"]
+
 [dependencies]
 lzapp = { path = "shared/apps/lzapp" }
 # Reads and decodes sound files (MPL-2.0; used unchanged).
-symphonia = { version = "0.6.1", default-features = false, features = ["aac", "adpcm", "aiff", "alac", "ape", "caf", "flac", "id3v1", "id3v2", "isomp4", "mkv", "mp1", "mp2", "mp3", "ogg", "opt-simd-sse", "pcm", "vorbis", "wav"] }
+symphonia = { version = "0.6.1", default-features = false, features = ["adpcm", "aiff", "alac", "ape", "caf", "flac", "id3v1", "id3v2", "isomp4", "mkv", "mp1", "mp2", "mp3", "ogg", "opt-simd-sse", "pcm", "vorbis", "wav"] }
 fontdue = { version = "0.9", default-features = false, features = ["hashbrown"] }
 libm = "0.2"
 # Decodes H.264 video (BSD-2-Clause, with openh264's fast parts; used unchanged).
-rusty_h264-decoder = { version = "1", default-features = false, features = ["asm", "libm"] }
-rusty_h264-common = { version = "1", default-features = false, features = ["asm", "libm"] }
+rusty_h264-decoder = { version = "1", optional = true, default-features = false, features = ["asm", "libm"] }
+rusty_h264-common = { version = "1", optional = true, default-features = false, features = ["asm", "libm"] }
 # Safe connections to radio stations (Apache-2.0/MIT/ISC), with ciphers in plain Rust, and
 # the authorities browsers trust (CDLA-Permissive-2.0).
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }

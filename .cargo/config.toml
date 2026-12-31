@@ -3,6 +3,6 @@ target = "x86_64-pc-windows-msvc"
 
 [target.x86_64-pc-windows-msvc]
 # As apps/editor, but with Rust's whole standard library. The libraries it names are not
-# needed (src/rt.rs has what is used of them), so libs/ holds empty ones under their names.
+# needed (rt.rs of apps/common has what is used of them), so its libs/ holds empty ones under their names.
 linker = "rust-lld"
-rustflags = ["-C", "linker-flavor=lld-link", "-C", "link-arg=/ENTRY:start", "-C", "link-arg=/SUBSYSTEM:CONSOLE", "-C", "link-arg=/NODEFAULTLIB", "-C", "link-arg=/LIBPATH:libs"]
+rustflags = ["-C", "linker-flavor=lld-link", "-C", "link-arg=/ENTRY:start", "-C", "link-arg=/SUBSYSTEM:CONSOLE", "-C", "link-arg=/NODEFAULTLIB", "-C", "link-arg=/LIBPATH:shared/apps/common/libs"]
