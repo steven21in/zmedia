@@ -1,0 +1,90 @@
+Music and Video
+===============
+
+The players of Zarus OS for sound and video files. Licensed under the Apache
+License, Version 2.0, see LICENSE.
+
+They contain cut-down copies of these typefaces, all under the SIL Open Font
+License 1.1:
+
+  Inter           Copyright (C) The Inter Project Authors (https://github.com/rsms/inter),
+                  licence in shared/apps/browser/fonts/LICENSE.txt
+  Figtree, Space Grotesk, Nunito, "Serif" (made from Source Serif 4) and "Soft" (made
+  from Quicksand)  used by the tests only; copyright lines and licences beside
+                  them in shared/fonts
+
+The files in samples/ are test signals made by samples/make.py with ffmpeg.
+
+The Radio page searches the community's station list at https://www.radio-browser.info,
+which is in the public domain.
+
+They also contain these libraries from crates.io, unchanged:
+
+  symphonia and its parts      sound files and formats. Mozilla Public License 2.0
+                               (https://mozilla.org/MPL/2.0/); its source code:
+                               https://github.com/pdeljanov/Symphonia
+  rusty_h264-decoder, -common, -accel
+                               H.264 video. BSD 2-Clause License (below)
+                               Copyright (c) 2013, Cisco Systems (openh264, parts of -accel)
+                               Copyright (c) the rusty_h264 authors
+  webpki-roots                 the certificate authorities radio stations are checked with:
+                               Mozilla's list, CDLA-Permissive-2.0
+                               (https://cdla.dev/permissive-2-0/)
+  rustls, rustls-rustcrypto, the RustCrypto libraries, num-*, rand*, rustfft, fontdue,
+  zune-* and the other small ones
+                               used under the Apache License 2.0
+                               (https://www.apache.org/licenses/LICENSE-2.0)
+
+  curve25519-dalek   Copyright (c) 2016-2021 isis agora lovecruft, Henry de Valence;
+                     parts Copyright (c) 2012 The Go Authors
+  ed25519-dalek      Copyright (c) 2017-2019 isis agora lovecruft
+  x25519-dalek       Copyright (c) 2017-2021 isis agora lovecruft, (c) 2019-2021 DebugSteven
+  subtle             Copyright (c) 2016-2024 Isis Agora Lovecruft, Henry de Valence
+  All four BSD 3-Clause License (below).
+
+  core_maths         Copyright (c) 2024 Robert Bastian
+  extended           Copyright 2022 Dietrich Epp
+  generic-array      Copyright (c) 2015 Bartlomiej Kaminski
+  libm               Copyright (c) 2018 Jorge Aparicio; parts from musl, (c) 2005-2020 Rich Felker, et al.
+  simd-adler32       Copyright (c) 2021 Marvin Countryman
+  spin               Copyright (c) 2014 Mathijs van de Nes
+  All MIT License: the permission notice at the end, with these copyright lines.
+
+  foldhash           Copyright (c) 2024 Orson Peters. zlib License.
+  rustls-webpki, untrusted
+                     Copyright 2015-2016 Brian Smith. ISC License: permission to use, copy,
+                     modify, and/or distribute this software for any purpose with or without
+                     fee is hereby granted, provided that the above copyright notice and this
+                     permission notice appear in all copies. The software is provided "as is"
+                     and the authors disclaim all warranties.
+
+  BSD License: Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the above copyright notice, this list of
+     conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice, this list of
+     conditions and the following disclaimer in the documentation and/or other materials
+     provided with the distribution.
+  3. (3-Clause) Neither the name of the copyright holder nor the names of its contributors
+     may be used to endorse or promote products derived from this software without specific
+     prior written permission.
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS
+  OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+  COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+  TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+  EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following
+conditions: The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

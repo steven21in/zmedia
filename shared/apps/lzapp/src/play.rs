@@ -1,0 +1,35 @@
+//! What Music and Video ask for with `LzPlayHost` (src/user/play.rs says what each number takes).
+
+pub const TEXT: u32 = 1;
+pub const TEXT_LEN: u32 = 2;
+pub const ROOTS: u32 = 3;
+pub const LIST: u32 = 4;
+pub const OPEN: u32 = 5;
+pub const READ: u32 = 6;
+pub const CLOSE: u32 = 7;
+pub const KEEP: u32 = 8;
+pub const KEPT: u32 = 9;
+pub const GIVEN: u32 = 10;
+pub const SOUND: u32 = 11;
+pub const WRITE: u32 = 12;
+pub const LEFT: u32 = 13;
+pub const PAUSE: u32 = 14;
+pub const EMPTY: u32 = 15;
+pub const VOLUME: u32 = 16;
+pub const SET_VOLUME: u32 = 17;
+pub const COPY: u32 = 18;
+pub const PASTE: u32 = 19;
+pub const REPORT: u32 = 20;
+pub const COVER: u32 = 21;
+pub const STOPPED: u32 = 22;
+pub const CONNECT: u32 = 23;
+pub const LINK: u32 = 24;
+pub const SEND: u32 = 25;
+pub const RECEIVE: u32 = 26;
+pub const HANG_UP: u32 = 27;
+pub const CLOCK: u32 = 28;
+pub const WHICH: u32 = 29;
+pub const FULL: u32 = 30;
+pub const LIGHT: u32 = 31;
+pub const SET_LIGHT: u32 = 32;
+pub const SMALL: u32 = 33;

@@ -1,0 +1,6 @@
+[package]
+name = "lzapp"
+version = "0.1.0"
+edition = "2024"
+description = "What Zarus OS and its own apps agree on: calls, events, numbers, and the version of all that"
+

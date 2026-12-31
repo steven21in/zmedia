@@ -1,0 +1,21 @@
+# Builds the app and runs its tests on GitHub's own machines, with read-only rights.
+# Never use a self-hosted runner in a public repository: pull requests run anyone's code.
+name: Build
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    # (GitHub's machines are free for public repositories only.)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo build --release
+      - run: cargo test --release --lib --target x86_64-unknown-linux-gnu
