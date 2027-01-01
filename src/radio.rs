@@ -3,6 +3,7 @@
 
 use crate::Host;
 use crate::http::{Get, Tls, Url, quoted};
+use crate::film::LICENSED;
 use symphonia::core::codecs::audio::well_known::{CODEC_ID_AAC, CODEC_ID_MP3};
 use symphonia::core::codecs::audio::{AudioCodecParameters, AudioDecoder, AudioDecoderOptions};
 use symphonia::core::packet::Packet;
@@ -143,7 +144,7 @@ fn stations(t: &str) -> Option<Vec<Station>> {
         let get = |k: &str| o.iter().find(|f| f.0 == k).map_or("", |f| f.1.trim());
         let codec = get("codec").to_ascii_uppercase();
         let url = if get("url_resolved").is_empty() { get("url") } else { get("url_resolved") };
-        if !matches!(codec.as_str(), "MP3" | "AAC" | "AAC+") || get("hls") == "1" || Url::parse(url).is_none() || get("name").is_empty() {
+        if !matches!(codec.as_str(), "MP3" | "AAC" | "AAC+") || !LICENSED && codec != "MP3" || get("hls") == "1" || Url::parse(url).is_none() || get("name").is_empty() {
             continue;
         }
         let s = Station {

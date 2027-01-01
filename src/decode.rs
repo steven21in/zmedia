@@ -1,6 +1,8 @@
 //! Sound files: what is in them (title, length, cover) and their samples, as 16-bit
 //! stereo at the file's own rate. The reading and decoding is Symphonia's.
 
+use crate::film::LICENSED;
+use symphonia::core::codecs::audio::well_known::CODEC_ID_AAC;
 use symphonia::core::codecs::audio::{AudioDecoder, AudioDecoderOptions};
 use symphonia::core::common::Limit;
 use symphonia::core::errors::Error;
@@ -57,6 +59,8 @@ pub struct Sound {
 
 const DAMAGED: &str = "This file is damaged, or not a sound file.";
 
+const NO_AAC: &str = "This song is in AAC, which this version of Music can't play yet. MP3, FLAC and Ogg songs can.";
+
 fn why(e: Error) -> String {
     match e {
         Error::Unsupported(_) => "This kind of sound file can't be played yet.".into(),
@@ -73,7 +77,8 @@ fn reader(src: Box<dyn MediaSource>, name: &str, covers: bool) -> Result<Reader,
     hint.with_extension(&ext(name));
     let visuals = if covers { Limit::Maximum(24 << 20) } else { Limit::None };
     let meta = MetadataOptions::default().limit_visual_bytes(visuals);
-    symphonia::default::get_probe().probe(&hint, mss, FormatOptions::default(), meta).map_err(why)
+    let aac = !LICENSED && ext(name) == "aac";
+    symphonia::default::get_probe().probe(&hint, mss, FormatOptions::default(), meta).map_err(|e| if aac { NO_AAC.into() } else { why(e) })
 }
 
 /// Read a file's tags, not its sound. `covers`: its picture too.
@@ -160,6 +165,7 @@ fn describe(f: &mut Reader, mut i: Info) -> Result<Info, String> {
         "mp2" => "MP2",
         "mp1" => "MP1",
         "aac" => "AAC",
+        _ if c.codec == CODEC_ID_AAC => "AAC",
         "alac" => "ALAC",
         "flac" => "FLAC",
         "vorbis" => "Ogg Vorbis",
@@ -204,6 +210,9 @@ impl Sound {
         let info = describe(&mut format, known)?;
         let t = format.default_track(TrackType::Audio).ok_or(DAMAGED)?;
         let c = t.codec_params.as_ref().and_then(|c| c.audio()).ok_or(DAMAGED)?;
+        if !LICENSED && c.codec == CODEC_ID_AAC {
+            return Err(NO_AAC.into());
+        }
         let decoder = symphonia::default::get_codecs().make_audio_decoder(c, &AudioDecoderOptions::default()).map_err(why)?;
         let base = t.time_base.or_else(|| TimeBase::try_from_recip(info.rate)).ok_or(DAMAGED)?;
         let mut s = Sound { track: t.id, base, decoder, format, info, skip: 0, raw: Vec::new(), bad: 0, ended: false };
@@ -351,6 +360,11 @@ mod tests {
             assert_eq!((i.title.as_str(), i.artist.as_str(), i.album.as_str(), i.track, i.year, i.format), ("Copper Morning", "Lena Hart", "First Light", 3, 2024, format), "{name}");
             assert!((1990..=2100).contains(&i.ms), "{name}: {} ms", i.ms);
             assert_eq!(i.cover.is_some(), name != "tone.ogg", "{name}");
+            if !LICENSED && format == "AAC" {
+                let e = |n: &str| Sound::open(Box::new(std::io::Cursor::new(sample(n))), n).err().unwrap();
+                assert_eq!((e(name), e("tone.aac")), (NO_AAC.into(), NO_AAC.into()));
+                continue;
+            }
             let mut s = Sound::open(Box::new(std::io::Cursor::new(d.clone())), name).unwrap();
             let mut all = vec![];
             while s.next(&mut all).unwrap().is_some() {}

@@ -11,9 +11,9 @@
 //! - `music`: the Music window; `video`: the Video window; `icons`, `keys`, `field`, `canvas`: what it is drawn with
 extern crate alloc;
 
-#[path = "../shared/apps/browser/src/look.rs"]
+#[path = "../shared/apps/common/src/look.rs"]
 pub mod look;
-#[path = "../shared/apps/browser/src/canvas.rs"]
+#[path = "../shared/apps/common/src/canvas.rs"]
 pub mod canvas;
 pub mod cover;
 pub mod decode;
@@ -23,8 +23,10 @@ mod fake;
 // The text box every part of Zarus OS uses.
 #[path = "../shared/src/field.rs"]
 pub mod field;
+#[path = "../shared/apps/common/src/http.rs"]
 pub mod http;
 #[cfg(test)]
+#[path = "../shared/apps/common/src/http_tests.rs"]
 mod http_tests;
 pub mod icons;
 // The Text Editor's on-screen keyboard.

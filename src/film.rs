@@ -7,6 +7,9 @@ use crate::mp4;
 use std::io::SeekFrom;
 use symphonia::core::io::MediaSource;
 
+/// Does this copy decode H.264 and AAC? (Cargo.toml)
+pub const LICENSED: bool = cfg!(feature = "licensed");
+pub const H264: &str = "H.264";
 /// The endings of video files that can be played.
 pub const KINDS: [&str; 7] = ["mp4", "m4v", "mov", "mkv", "webm", "avi", "3gp"];
 /// The largest picture taken from a file (bytes).
@@ -71,7 +74,8 @@ pub struct Film {
 /// "HEVC (H.265)" for a file's name of a coding.
 pub fn coding(cc: &[u8; 4]) -> Result<Codec, String> {
     let other = match cc {
-        b"avc1" | b"avc3" | b"H264" | b"h264" | b"X264" | b"x264" => return Ok(Codec::H264),
+        b"avc1" | b"avc3" | b"H264" | b"h264" | b"X264" | b"x264" if LICENSED => return Ok(Codec::H264),
+        b"avc1" | b"avc3" | b"H264" | b"h264" | b"X264" | b"x264" => H264,
         b"MJPG" | b"mjpg" | b"jpeg" | b"mjpa" => return Ok(Codec::Jpeg),
         b"hvc1" | b"hev1" | b"dvh1" | b"dvhe" => "H.265 (HEVC)",
         b"av01" => "AV1",
@@ -84,6 +88,9 @@ pub fn coding(cc: &[u8; 4]) -> Result<Codec, String> {
 }
 
 pub fn cannot(what: &str) -> String {
+    if !LICENSED {
+        return format!("This video is in {what}, which this version of Video can't play yet.");
+    }
     format!("This video is in {what}, which can't be played yet. H.264 videos can.")
 }
 

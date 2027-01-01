@@ -1096,6 +1096,6 @@ impl App {
 
 #[path = "video_draw.rs"]
 mod drawing;
-#[cfg(test)]
+#[cfg(all(test, feature = "licensed"))]
 #[path = "video_tests.rs"]
 mod tests;

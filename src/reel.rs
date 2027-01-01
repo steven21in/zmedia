@@ -351,7 +351,7 @@ impl Reel {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "licensed"))]
 mod tests {
     use super::*;
     use crate::canvas::rect;
@@ -521,5 +521,24 @@ mod tests {
                 assert!(d.abs() <= 3, "{is:06x} for {want:06x}");
             }
         }
+    }
+}
+
+#[cfg(all(test, not(feature = "licensed")))]
+mod tests_unlicensed {
+    use super::*;
+    use crate::fake::{Fake, HOME, sample};
+
+    /// The copy in zStore: JPEG pictures play, H.264 says why not.
+    #[test]
+    fn without_h264() {
+        let mut h = Fake::new(1, 1);
+        for n in ["clip.mp4", "clip.mkv", "clip.avi", "turned.mov"] {
+            h.song(n, &sample(n));
+        }
+        for n in ["clip.mp4", "clip.mkv"] {
+            assert_eq!(Reel::open(&mut h, HOME, n, 0).err().unwrap(), "This video is in H.264, which this version of Video can't play yet.");
+        }
+        assert!(Reel::open(&mut h, HOME, "clip.avi", 0).is_ok());
     }
 }

@@ -17,6 +17,7 @@
 // (Memory as in Zarus OS's other programs.)
 #[path = "../shared/apps/draw/src/heap.rs"]
 mod heap;
+#[path = "../shared/apps/common/src/rt.rs"]
 mod rt;
 
 use playcore::canvas::{self, Rect};

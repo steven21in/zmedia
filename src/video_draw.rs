@@ -117,7 +117,7 @@ impl App {
             let b = rect(0, h / 2 - self.s(130), w, self.s(90));
             icons::draw(&mut c, b, Sign::Film, self.s(84), 0x4A505E);
             c.centred(rect(pad, b.bottom() + self.s(18), room, self.s(40)), "No videos yet", self.s(28), true, TEXT);
-            c.centred(rect(pad, b.bottom() + self.s(62), room, self.s(34)), "MP4, MOV, MKV and AVI files on this Surface or a USB stick show up here.", self.s(21), false, DIM);
+            c.centred(rect(pad, b.bottom() + self.s(62), room, self.s(34)), if crate::film::LICENSED { "MP4, MOV, MKV and AVI files on this Surface or a USB stick show up here." } else { "AVI and MOV files with JPEG pictures play here. H.264 videos (most MP4 files) can't be played yet." }, self.s(21), false, DIM);
         }
         self.draw_note(&mut c, w / 2, h - self.s(24));
         self.fonts = fonts;

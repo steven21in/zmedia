@@ -14,14 +14,14 @@ const PATIENCE_MS: u64 = 15_000;
 const HEAD_MAX: usize = 64 << 10;
 const REDIRECTS: u32 = 6;
 
-/// The time, for certificates (seconds since 1970).
-static CLOCK: AtomicU64 = AtomicU64::new(0);
+// The time, for certificates (at the end of this file).
+use clock::clock;
 
 #[derive(Debug)]
 struct Clock;
 impl rustls::time_provider::TimeProvider for Clock {
     fn current_time(&self) -> Option<UnixTime> {
-        let t = CLOCK.load(Ordering::Relaxed);
+        let t = clock(|c| c.load(Ordering::Relaxed));
         (t > 0).then(|| UnixTime::since_unix_epoch(std::time::Duration::from_secs(t)))
     }
 }
@@ -166,7 +166,7 @@ impl Get {
 
     fn start(&mut self, host: &mut dyn Host) -> Result<(), String> {
         self.close(host);
-        CLOCK.store(host.clock(), Ordering::Relaxed);
+        clock(|c| c.store(host.clock(), Ordering::Relaxed));
         self.link = host.connect(&self.url.host, self.url.port)?;
         (self.asked, self.body, self.session) = (false, None, None);
         (self.out, self.raw) = (vec![], vec![]);
@@ -406,4 +406,22 @@ fn title(b: &[u8]) -> Option<String> {
     let rest = &t[t.find("StreamTitle='")? + 13..];
     let t = rest.split("';").next()?.trim_end_matches('\'');
     Some(t.chars().filter(|c| !c.is_control()).collect::<String>().trim().to_string())
+}
+
+/// The time, for certificates (seconds since 1970).
+mod clock {
+    use super::AtomicU64;
+
+    #[cfg(not(test))]
+    pub fn clock<R>(f: impl FnOnce(&AtomicU64) -> R) -> R {
+        static CLOCK: AtomicU64 = AtomicU64::new(0);
+        f(&CLOCK)
+    }
+
+    /// (Tests run side by side: each has a time of its own.)
+    #[cfg(test)]
+    pub fn clock<R>(f: impl FnOnce(&AtomicU64) -> R) -> R {
+        std::thread_local!(static CLOCK: AtomicU64 = const { AtomicU64::new(0) });
+        CLOCK.with(f)
+    }
 }
